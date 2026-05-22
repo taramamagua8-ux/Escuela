@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Cuenta - Locatario</title>
+    <style>
+        /* Paleta Verde/Azul */
+        body { background-color: #e8f5e9; font-family: 'Comic Sans MS', sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .tarjeta-color { background-color: #c8e6c9; border: 5px solid #2e7d32; border-radius: 20px; padding: 30px; width: 450px; position: relative; }
+        .etiqueta-superior { position: absolute; top: 10px; right: -10px; background: #c8e6c9; border: 3px solid #2e7d32; padding: 5px 15px; border-radius: 15px; font-weight: bold; color: #1b5e20;}
+        h1 { color: #0277bd; font-size: 32px; margin-top: 20px; margin-bottom: 20px;}
+        
+        /* Inputs verdes */
+        input[type="text"], input[type="password"] { width: 100%; padding: 10px; margin-bottom: 15px; border: 3px solid #2e7d32; background: #e0f2f1; box-sizing: border-box; font-family: inherit; color: #1b5e20; font-weight: bold;}
+        .fila { display: flex; gap: 10px; }
+        .caja-opciones { border: 3px solid #2e7d32; padding: 10px; margin-bottom: 15px; background: #a5d6a7; border-radius: 10px; color: #1b5e20; font-weight: bold;}
+        
+        /* Botón azul */
+        button { background-color: #0277bd; border: 3px solid #01579b; border-radius: 20px; padding: 5px 40px; font-size: 20px; font-weight: bold; cursor: pointer; float: right; color: white; }
+        button:hover { background-color: #01579b; }
+        
+        /* Subir archivo */
+        .boton-subir { border: 3px dashed #0277bd; padding: 10px; background: #e1f5fe; display: inline-block; border-radius: 5px; width: 90%;}
+        
+        /* Mensaje de éxito */
+        .mensaje-exito { text-align: center; border: 4px dashed #0277bd; padding: 30px; background: white; border-radius: 15px; color: #2e7d32; }
+    </style>
+</head>
+<body>
+
+<div class="tarjeta-color">
+    <div class="etiqueta-superior">Locatario ∨</div>
+    <h1>Crear Cuenta</h1>
+
+    {% if mensaje_exito %}
+        <div class="mensaje-exito">
+            <h2>✅ ¡Completado!</h2>
+            <p>{{ mensaje_exito }}</p>
+            <a href="/registro/locatario" style="display:inline-block; margin-top:20px; padding:10px 20px; background:#2e7d32; color:white; text-decoration:none; border-radius:10px; font-weight: bold;">Registrar otro Locatario</a>
+        </div>
+    {% else %}
+        <form action="/registro/locatario" method="POST" enctype="multipart/form-data">
+            <div class="fila">
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="text" name="apellido" placeholder="Apellido" required>
+            </div>
+            
+            <input type="text" name="contacto" placeholder="Correo electronico o numero" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            
+            <div class="caja-opciones fila" style="justify-content: space-around;">
+                <label><input type="radio" name="genero" value="Masculino" required> Masculino</label>
+                <label><input type="radio" name="genero" value="Femenino" required> Femenino</label>
+                <label><input type="radio" name="genero" value="Otro" required> Otro</label>
+            </div>
+            
+            <div class="caja-opciones fila" style="align-items: center;">
+                <label style="flex: 1;">Adjuntar permiso local</label>
+                <div class="boton-subir">
+                    <span style="color: #0277bd;">⬆ Subir archivo (.JPG)</span><br>
+                    <input type="file" name="permiso_local" accept=".jpg, .jpeg" required style="width: 100%; margin-top: 5px;">
+                </div>
+            </div>
+            
+            <div class="caja-opciones" style="display: flex; align-items: center; justify-content: space-between;">
+                <label>He leido y acepto <br>los <span style="color: #0277bd;">terminos y condiciones</span></label>
+                <input type="checkbox" name="terminos" required style="transform: scale(2);">
+            </div>
+            
+            <button type="submit">⟶</button>
+            <div style="clear: both;"></div>
+        </form>
+    {% endif %}
+</div>
+
+</body>
+</html>

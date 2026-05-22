@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Cuenta - Usuario</title>
+    <style>
+        /* Paleta Azul/Verde */
+        body { background-color: #e1f5fe; font-family: 'Comic Sans MS', sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .tarjeta-color { background-color: #b3e5fc; border: 5px solid #0277bd; border-radius: 20px; padding: 30px; width: 450px; position: relative; }
+        .etiqueta-superior { position: absolute; top: 10px; right: -10px; background: #b3e5fc; border: 3px solid #0277bd; padding: 5px 15px; border-radius: 15px; font-weight: bold; color: #0277bd;}
+        h1 { color: #2e7d32; text-transform: uppercase; font-size: 24px; margin-top: 20px; }
+        
+        /* Inputs azules */
+        input[type="text"], input[type="email"], input[type="password"] { width: 100%; padding: 10px; margin-bottom: 15px; border: 3px solid #0277bd; background: #e0f7fa; box-sizing: border-box; font-family: inherit; color: #01579b; font-weight: bold;}
+        .fila { display: flex; gap: 10px; }
+        .caja-opciones { border: 3px solid #0277bd; padding: 10px; margin-bottom: 15px; background: #81d4fa; border-radius: 10px; color: #01579b; font-weight: bold;}
+        
+        /* Botón verde */
+        button { background-color: #2e7d32; border: 3px solid #1b5e20; border-radius: 20px; padding: 5px 30px; font-size: 20px; font-weight: bold; cursor: pointer; float: right; color: white; }
+        button:hover { background-color: #1b5e20; }
+        
+        /* Mensaje de éxito */
+        .mensaje-exito { text-align: center; border: 4px dashed #2e7d32; padding: 30px; background: white; border-radius: 15px; color: #0277bd; }
+    </style>
+</head>
+<body>
+
+<div class="tarjeta-color">
+    <div class="etiqueta-superior">USUARIO ˄</div>
+    <h1>CREAR CUENTA</h1>
+
+    {% if mensaje_exito %}
+        <div class="mensaje-exito">
+            <h2>✅ ¡Listo!</h2>
+            <p>{{ mensaje_exito }}</p>
+            <a href="/registro/usuario" style="display:inline-block; margin-top:20px; padding:10px 20px; background:#0277bd; color:white; text-decoration:none; border-radius:10px; font-weight: bold;">Crear otro usuario</a>
+        </div>
+    {% else %}
+        <form action="/registro/usuario" method="POST">
+            <div class="fila">
+                <input type="text" name="nombre" placeholder="NOMBRE" required>
+                <input type="text" name="apellido" placeholder="APELLIDO" required>
+            </div>
+            
+            <input type="email" name="correo" placeholder="Correo electronico" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            
+            <div class="caja-opciones fila">
+                <span style="margin-right: 10px;">Genero</span>
+                <label><input type="radio" name="genero" value="Femenino" required> Femenino</label>
+                <label><input type="radio" name="genero" value="Masculino" required> Masculino</label>
+            </div>
+            
+            <div class="caja-opciones">
+                <span>Fecha de nacimiento</span>
+                <input type="number" name="dia" placeholder="dia ˄" style="width: 50px; border:none; border-bottom:3px solid #0277bd; background:transparent; color:#01579b; font-weight:bold;" required>
+                <select name="mes" style="border:none; border-bottom:3px solid #0277bd; background:transparent; color:#01579b; font-weight:bold;" required>
+                    <option value="Enero">Mes ˄</option>
+                    <option value="Enero">Enero</option>
+                    <option value="Febrero">Febrero</option>
+                    <option value="Marzo">Marzo</option>
+                </select>
+                <input type="number" name="ano" placeholder="Año ˄" style="width: 60px; border:none; border-bottom:3px solid #0277bd; background:transparent; color:#01579b; font-weight:bold;" required>
+            </div>
+            
+            <div class="caja-opciones" style="display: flex; align-items: center; justify-content: space-between;">
+                <label>He leido y acepto los <br><span style="color: #2e7d32;">Terminos y condiciones</span></label>
+                <input type="checkbox" name="terminos" required style="transform: scale(2);">
+            </div>
+            
+            <button type="submit">⟶</button>
+            <div style="clear: both;"></div>
+        </form>
+    {% endif %}
+</div>
+
+</body>
+</html>
